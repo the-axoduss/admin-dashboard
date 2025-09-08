@@ -1,21 +1,24 @@
-import { Bell, ChevronDown, Filter, Menu, Plus, Search, Settings, Sun } from 'lucide-react'
-import React, { useState } from 'react'
+import { Bell, ChevronDown, Filter, Menu, Plus, Search, Settings, Sun,Moon } from 'lucide-react'
+//import React, { useState } from 'react'
 import img_prof from "../../assets/IMG_3421.JPG"
+import { useAtom } from 'jotai'
+import { atomWithStorage } from 'jotai/utils';
 
-const Header = ({sidebarCollapsed,onToggleSidebar}) => {
+export const darkModeAtom = atomWithStorage('darkMode',false)
 
-  
-const [theme , setTheme]= useState("bg-white");
-  
-   const changeTheme=()=>{
-    if(theme === "bg-white"){
-      setTheme("bg-black");
-    }else{
-      setTheme("bg-white");
-    }
-   }
+import React from 'react';
+
+const Header = ({onToggleSidebar}) => {
+
+  const [appTheme, setAppTheme] = useAtom(darkModeAtom);
+
+  const handleClick = ()=>{
+    setAppTheme(!appTheme)
+  }
 
   return (
+
+
     <div className='bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b
     border-slate-200/50 dark:border-slate-700/50 px-6 py-4'>
       <div className='flex items-center justify-between'>
@@ -58,9 +61,9 @@ text-slate-400 hover:text-slate-600 dark:hover:text'>
     <span className='text-sm font-medium'>New</span>
 
   </button>
-  <button onClick={changeTheme} className='p-2.5 rounded-xl text-slate-600 dark:text-slate-300
+  <button onClick={handleClick} className='p-2.5 rounded-xl text-slate-600 dark:text-slate-300
   hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors'>
-    <Sun className='w-5 h-5'/>
+    {appTheme ? <Moon className='w-5 h-5' /> : <Sun className='w-5 h-5'/>}
   </button>
   <button className='relative p-2.5 rounded-xl text-slate-600 dark:text-slate-300
   hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors'>
